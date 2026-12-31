@@ -5,9 +5,9 @@
 | Name                                 |    Stmts |     Miss |   Cover |   Missing |
 |------------------------------------- | -------: | -------: | ------: | --------: |
 | src/taggit\_anywhere/\_\_init\_\_.py |        0 |        0 |    100% |           |
-| src/taggit\_anywhere/admin.py        |       35 |        2 |     94% |     34-35 |
+| src/taggit\_anywhere/admin.py        |       38 |        1 |     97% |        34 |
 | src/taggit\_anywhere/apps.py         |       24 |        2 |     92% |     37-41 |
-| **TOTAL**                            |   **59** |    **4** | **93%** |           |
+| **TOTAL**                            |   **62** |    **3** | **95%** |           |
 
 
 ## Setup coverage badge
