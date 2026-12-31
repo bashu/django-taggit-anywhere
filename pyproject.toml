@@ -134,6 +134,10 @@ lint.isort.sections.django = [ "django" ]
 [tool.pyproject-fmt]
 keep_full_version = true
 
+# ==== bandit ====
+[tool.bandit]
+exclude_dirs = [ "example", "tests" ]
+
 # ==== pytest ====
 [tool.pytest]
 ini_options.DJANGO_SETTINGS_MODULE = "tests.settings"
