@@ -31,12 +31,12 @@ for model_name in getattr(settings, "TAGGIT_FOR_MODELS", []):
     if TaggedAdmin.fieldsets is not None:
         TaggedAdmin.fieldsets = [*TaggedAdmin.fieldsets, FIELDSET_TAGS]
 
-    if "taggit_helpers" in settings.INSTALLED_APPS:
+    if apps.is_installed("taggit_helpers"):
         from taggit_helpers.admin import TaggitListFilter
 
         TaggedAdmin.list_filter = [*TaggedAdmin.list_filter, TaggitListFilter]
 
-    if "taggit_labels" in settings.INSTALLED_APPS:
+    if apps.is_installed("taggit_labels"):
         from taggit.forms import TagField
         from taggit_labels.widgets import LabelWidget
 
