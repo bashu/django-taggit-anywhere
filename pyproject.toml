@@ -4,7 +4,7 @@ requires = [ "hatch-fancy-pypi-readme>=24.1", "hatchling>=1.27" ]
 
 [project]
 name = "django-taggit-anywhere"
-version = "2.1.2"
+version = "3.0.0"
 description = "Even more simple approach to tagging with django-taggit"
 license = "MIT"
 license-files = [ "LICENSE" ]
@@ -55,10 +55,10 @@ dev = [
 ]
 
 [tool.hatch]
-metadata.hooks.fancy-pypi-readme.content-type = "text/x-rst"
-metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.rst" }, { text = "\n" }, { path = "CHANGES.rst" } ]
+metadata.hooks.fancy-pypi-readme.content-type = "text/markdown"
+metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.md" }, { text = "\n" }, { path = "CHANGES.md" } ]
 build.targets.wheel.packages = [ "src/taggit_anywhere" ]
-build.targets.sdist.only-include = [ "CHANGES.rst", "README.rst", "src/" ]
+build.targets.sdist.only-include = [ "CHANGES.md", "README.md", "src/" ]
 
 # ==== ruff ====
 [tool.ruff]

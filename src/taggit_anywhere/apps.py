@@ -15,6 +15,7 @@ class AppConfig(DefaultAppConfig):
         # is ready, so app/model imports have to wait until ready() runs.
         from django.conf import settings  # noqa: PLC0415
         from django.core.exceptions import FieldDoesNotExist  # noqa: PLC0415
+        from django.core.exceptions import ImproperlyConfigured  # noqa: PLC0415
 
         from taggit.managers import TaggableManager  # noqa: PLC0415
 
@@ -29,5 +30,14 @@ class AppConfig(DefaultAppConfig):
             if isinstance(field, TaggableManager):
                 # the field is already an instance of the class we want.
                 continue
+
+            if field is not None or hasattr(model, "tags"):
+                # replacing a regular field would make the next migration
+                # drop its column together with the data.
+                msg = (
+                    f"{model_name} already has its own ``tags`` attribute. "
+                    "Remove the model from TAGGIT_FOR_MODELS."
+                )
+                raise ImproperlyConfigured(msg)
 
             TaggableManager(blank=True).contribute_to_class(model, "tags")
