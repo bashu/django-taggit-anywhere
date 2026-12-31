@@ -28,7 +28,7 @@ for model_name in getattr(settings, "TAGGIT_FOR_MODELS", []):
     class TaggedAdmin(modeladmin):
         fieldsets = getattr(modeladmin, "fieldsets", [])
 
-    if TaggedAdmin.fieldsets is not None:
+    if TaggedAdmin.fieldsets:
         TaggedAdmin.fieldsets = [*TaggedAdmin.fieldsets, FIELDSET_TAGS]
 
     if apps.is_installed("taggit_helpers"):
