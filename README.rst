@@ -13,9 +13,25 @@ django-taggit-anywhere
 .. image:: https://github.com/bashu/django-taggit-anywhere/actions/workflows/test.yml/badge.svg
     :target: https://github.com/bashu/django-taggit-anywhere/actions/workflows/test.yml
 
-Even more simpler approach to tagging with
-django-taggit_. Additionally this project provides easy-to-use
-integration with django-taggit-helpers_ and django-taggit-labels_
+Add tags to any Django model registered in the admin, without changing its code.
+
+django-taggit_ needs a ``tags`` field in the model itself, which is a problem when the model belongs to Django or another package. With ``django-taggit-anywhere`` you just list such models in your settings:
+
+.. code-block:: python
+
+    TAGGIT_FOR_MODELS = [
+        'flatpages.FlatPage',
+    ]
+
+Each listed model gets a ``tags`` field, and its admin form lets you edit it.
+
+.. image:: https://raw.githubusercontent.com/bashu/django-taggit-anywhere/develop/screenshots/labels.png
+    :alt: Admin form with clickable tag labels
+
+Two optional packages change the admin further once they are installed and added to ``INSTALLED_APPS``:
+
+* django-taggit-labels_ replaces the text input for tags with a list of all existing tags, shown as labels. Click a label to add or remove the tag. New tags can no longer be typed in this form, so create them in the *Tags* section of the admin.
+* django-taggit-helpers_ adds a *By Tags* filter to the sidebar of the object list. It offers only the tags used by that model, and picking one shows the objects that have it.
 
 Authored by `Basil Shubin <http://github.com/bashu>`_ (who is available for freelance/contract work), inspired by django-taggit-helpers_
 
