@@ -4,7 +4,7 @@ requires = [ "hatch-fancy-pypi-readme>=24.1", "hatchling>=1.27" ]
 
 [project]
 name = "django-taggit-anywhere"
-version = "2.1.1"
+version = "2.1.2"
 description = "Even more simple approach to tagging with django-taggit"
 license = "MIT"
 license-files = [ "LICENSE" ]
@@ -40,7 +40,7 @@ urls.homepage = "https://github.com/bashu/django-taggit-anywhere/"
 
 [dependency-groups]
 dev = [
-  "coverage==7.17.2",
+  "coverage==7.18.1",
   "django-taggit-helpers==0.1.4",
   "django-taggit-labels==0.7.0",
   "django-upgrade==1.33.0",
@@ -48,7 +48,7 @@ dev = [
   "pytest==9.2.0",
   "pytest-django==4.14.0",
   "pytest-sugar==1.1.1",
-  "ruff==0.17.4",
+  "ruff==0.17.8",
   # undeclared runtime dependency of django-taggit-labels (it still does
   # `from django.utils import six` with a fallback to a bare `import six`)
   "six",
@@ -133,6 +133,10 @@ lint.isort.sections.django = [ "django" ]
 # ==== pyproject-fmt ====
 [tool.pyproject-fmt]
 keep_full_version = true
+
+# ==== bandit ====
+[tool.bandit]
+exclude_dirs = [ "example", "tests" ]
 
 # ==== pytest ====
 [tool.pytest]

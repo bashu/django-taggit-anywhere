@@ -60,6 +60,23 @@ There is only one mandatory configuration option you need to set in your ``setti
         '<app_name>.<model_name>',
     ]
 
+Migrations
+~~~~~~~~~~
+
+``makemigrations`` creates a migration for the new ``tags`` field. For models in your own apps, just commit it.
+
+For third-party models, such as ``flatpages.FlatPage``, Django would write that migration into the installed package, where it is lost on the next reinstall. Keep the app's migrations in your project instead:
+
+.. code-block:: python
+
+    MIGRATION_MODULES = {
+        'flatpages': '<project_name>.migrations.flatpages',
+    }
+
+Create that package (with an ``__init__.py`` in each new directory) and copy all of the app's existing migrations into it **before** running ``makemigrations flatpages``. When you upgrade the third-party app, copy its new migrations as well.
+
+Alternatively, skip this migration, as tags work without it, and always name your own apps: ``makemigrations <app_name>``.
+
 Contributing
 ------------
 

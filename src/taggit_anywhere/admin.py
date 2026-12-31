@@ -4,6 +4,7 @@ from django.core.exceptions import ImproperlyConfigured
 
 for model_name in getattr(settings, "TAGGIT_FOR_MODELS", []):
     from django.contrib.admin.sites import site as default_site
+    from django.contrib.admin.utils import flatten
 
     model = apps.get_model(*model_name.rsplit(".", 1))
 
@@ -28,15 +29,17 @@ for model_name in getattr(settings, "TAGGIT_FOR_MODELS", []):
     class TaggedAdmin(modeladmin):
         fieldsets = getattr(modeladmin, "fieldsets", [])
 
-    if TaggedAdmin.fieldsets is not None:
+    if TaggedAdmin.fieldsets:
         TaggedAdmin.fieldsets = [*TaggedAdmin.fieldsets, FIELDSET_TAGS]
+    elif TaggedAdmin.fields and "tags" not in flatten(TaggedAdmin.fields):
+        TaggedAdmin.fields = [*TaggedAdmin.fields, "tags"]
 
-    if "taggit_helpers" in settings.INSTALLED_APPS:
+    if apps.is_installed("taggit_helpers"):
         from taggit_helpers.admin import TaggitListFilter
 
         TaggedAdmin.list_filter = [*TaggedAdmin.list_filter, TaggitListFilter]
 
-    if "taggit_labels" in settings.INSTALLED_APPS:
+    if apps.is_installed("taggit_labels"):
         from taggit.forms import TagField
         from taggit_labels.widgets import LabelWidget
 
