@@ -55,10 +55,10 @@ dev = [
 ]
 
 [tool.hatch]
-metadata.hooks.fancy-pypi-readme.content-type = "text/x-rst"
-metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.rst" }, { text = "\n" }, { path = "CHANGES.rst" } ]
+metadata.hooks.fancy-pypi-readme.content-type = "text/markdown"
+metadata.hooks.fancy-pypi-readme.fragments = [ { path = "README.md" }, { text = "\n" }, { path = "CHANGES.md" } ]
 build.targets.wheel.packages = [ "src/taggit_anywhere" ]
-build.targets.sdist.only-include = [ "CHANGES.rst", "README.rst", "src/" ]
+build.targets.sdist.only-include = [ "CHANGES.md", "README.md", "src/" ]
 
 # ==== ruff ====
 [tool.ruff]
