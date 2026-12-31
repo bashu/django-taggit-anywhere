@@ -31,8 +31,9 @@ class TestAdminRegistration:
     """taggit_anywhere.admin patches the already-registered ModelAdmin for
     every model in settings.TAGGIT_FOR_MODELS (FlatPage here), adding a
     "tags" fieldset, a tag list filter and (when taggit_labels is installed)
-    a label widget for the tags field. The fieldset/list_filter patch is
-    baked into the ModelAdmin class at import time; the form fields are only
+    a label widget for the tags field. The list_filter patch is baked into
+    the ModelAdmin class at import time, while the fieldset is added on every
+    get_fieldsets() call; the form fields are only
     rebuilt from the model's *current* fields when ModelAdmin.get_form() runs
     (that's what actually picks up the "tags" field, which taggit_anywhere's
     own AppConfig.ready() adds later than admin autodiscovery), so form
@@ -47,16 +48,16 @@ class TestAdminRegistration:
         url_flatpage_add: str,
     ) -> None:
         self.model_admin = default_site._registry[FlatPage]  # noqa: SLF001
-        request = rf.get(url_flatpage_add)
-        request.user = admin_user
-        self.form_class = self.model_admin.get_form(request)
+        self.request = rf.get(url_flatpage_add)
+        self.request.user = admin_user
+        self.form_class = self.model_admin.get_form(self.request)
 
     def test_replaces_registration_with_a_subclass(self) -> None:
         assert type(self.model_admin).__name__ == "TaggedAdmin"
         assert type(self.model_admin).__name__ != "FlatPageAdmin"
 
     def test_adds_tags_fieldset(self) -> None:
-        fieldsets = self.model_admin.fieldsets
+        fieldsets = self.model_admin.get_fieldsets(self.request)
 
         assert fieldsets[-1] == (None, {"fields": ("tags",)})
         # the original FlatPageAdmin fieldsets are preserved ahead of it

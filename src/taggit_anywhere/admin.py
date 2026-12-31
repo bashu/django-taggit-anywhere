@@ -2,9 +2,11 @@ from django.apps import apps
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 
+FIELDSET_TAGS = (None, {"fields": ("tags",)})
+
 for model_name in getattr(settings, "TAGGIT_FOR_MODELS", []):
     from django.contrib.admin.sites import site as default_site
-    from django.contrib.admin.utils import flatten
+    from django.contrib.admin.utils import flatten_fieldsets
 
     model = apps.get_model(*model_name.rsplit(".", 1))
 
@@ -19,20 +21,19 @@ for model_name in getattr(settings, "TAGGIT_FOR_MODELS", []):
 
     default_site.unregister(model)
 
-    FIELDSET_TAGS = (
-        None,
-        {
-            "fields": ("tags",),
-        },
-    )
-
     class TaggedAdmin(modeladmin):
-        fieldsets = getattr(modeladmin, "fieldsets", [])
+        def get_fieldsets(self, request, obj=None):
+            fieldsets = super().get_fieldsets(request, obj)
 
-    if TaggedAdmin.fieldsets:
-        TaggedAdmin.fieldsets = [*TaggedAdmin.fieldsets, FIELDSET_TAGS]
-    elif TaggedAdmin.fields and "tags" not in flatten(TaggedAdmin.fields):
-        TaggedAdmin.fields = [*TaggedAdmin.fields, "tags"]
+            # like get_form(), fall back to the form's own exclude
+            exclude = self.get_exclude(request, obj)
+            if exclude is None:
+                exclude = self.form._meta.exclude  # noqa: SLF001
+
+            if "tags" in (exclude or ()) or "tags" in flatten_fieldsets(fieldsets):
+                return fieldsets
+
+            return [*fieldsets, FIELDSET_TAGS]
 
     if apps.is_installed("taggit_helpers"):
         from taggit_helpers.admin import TaggitListFilter
