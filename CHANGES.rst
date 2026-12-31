@@ -1,6 +1,16 @@
 Changes
 -------
 
+2.1.2 (2026-12-31)
+~~~~~~~~~~~~~~~~~~
+
+* Fixed the ``tags`` field missing from admins that define ``fields`` but no
+  ``fieldsets``. The field now appears there even if it was left out on purpose.
+* Fixed all other fields disappearing from admins with empty ``fieldsets``.
+* Fixed ``taggit_helpers`` and ``taggit_labels`` being ignored when listed in
+  ``INSTALLED_APPS`` by their ``AppConfig`` path.
+* Documented how to handle migrations for third-party models.
+
 2.1.1 (2026-11-13)
 ~~~~~~~~~~~~~~~~~~
 
